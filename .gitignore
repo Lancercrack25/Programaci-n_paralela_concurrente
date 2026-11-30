@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+# Datos generados (se recrean con `python main.py generar`)
+data/
+# Se conservan resultados/ para el reporte
