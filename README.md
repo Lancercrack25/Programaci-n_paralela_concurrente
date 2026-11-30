@@ -1,7 +1,6 @@
 # Pipeline paralelo de procesamiento de imágenes
 
 Proyecto final de **Programación Paralela y Concurrente** (CUCEI, Universidad de Guadalajara).
-Profesor: Zeus Gutierrez Cobian · Integrantes: _(completar)_
 
 Sistema que aplica un pipeline de visión (escala de grises → desenfoque gaussiano → filtro de
 mediana → detección de bordes Sobel → histograma) a un conjunto de imágenes, y compara una
@@ -95,6 +94,6 @@ el equipo donde se midió: CPU, núcleos y RAM.)_
 
 ## Notas
 
-- El speedup está limitado por el número de núcleos físicos de la máquina (Colab suele dar 2).
+- El speedup está limitado por el número de núcleos físicos de la máquina.
 - En Windows/macOS se usa el modo `spawn` automáticamente; el `if __name__ == "__main__"` de
   `main.py` es necesario por eso.
