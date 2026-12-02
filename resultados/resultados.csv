@@ -1,0 +1,6 @@
+Version,Workers,Tiempo (s),Speedup,Eficiencia
+Secuencial,1,43.96,1.0,1.0
+Paralelo,1,43.59,1.01,1.01
+Paralelo,2,22.67,1.94,0.97
+Paralelo,4,12.36,3.56,0.89
+Paralelo,8,8.41,5.23,0.65
