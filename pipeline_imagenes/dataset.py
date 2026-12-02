@@ -9,11 +9,12 @@ from PIL import Image, ImageDraw
 EXTENSIONES = (".png", ".jpg", ".jpeg", ".bmp")
 
 
-def generar_dataset(n, tam, carpeta, semilla=42):
+def generar_dataset(n, tam, carpeta, semilla=42, progreso=None):
     """Genera `n` imágenes sintéticas RGB de `tam` x `tam` píxeles.
 
     Cada imagen es un degradado con figuras aleatorias y ruido gaussiano.
     La semilla fija hace que el dataset sea reproducible.
+    `progreso(i, n)` es opcional y se llama tras cada imagen (lo usa la GUI).
     """
     if os.path.exists(carpeta):
         shutil.rmtree(carpeta)
@@ -45,6 +46,8 @@ def generar_dataset(n, tam, carpeta, semilla=42):
         arr = np.asarray(img, dtype=np.float32) + rng.normal(0, 10, (tam, tam, 3))
         arr = np.clip(arr, 0, 255).astype(np.uint8)
         Image.fromarray(arr).save(os.path.join(carpeta, f"img_{i:04d}.png"))
+        if progreso:
+            progreso(i + 1, n)
 
 
 def listar_imagenes(carpeta):

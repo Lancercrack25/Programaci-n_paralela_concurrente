@@ -15,10 +15,15 @@ def preparar_salida(dir_salida):
     os.makedirs(dir_salida)
 
 
-def ejecutar_secuencial(rutas, dir_salida):
-    """Procesa las imágenes una tras otra y devuelve el histograma global."""
+def ejecutar_secuencial(rutas, dir_salida, progreso=None):
+    """Procesa las imágenes una tras otra y devuelve el histograma global.
+
+    `progreso(hechas, total)` es opcional (lo usa la GUI para la barra).
+    """
     preparar_salida(dir_salida)
     hist_total = np.zeros(BINS, dtype=np.int64)
-    for ruta in rutas:
+    for i, ruta in enumerate(rutas, 1):
         hist_total += procesar_imagen(ruta, dir_salida)
+        if progreso:
+            progreso(i, len(rutas))
     return hist_total

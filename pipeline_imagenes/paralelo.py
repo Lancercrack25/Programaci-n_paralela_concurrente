@@ -53,10 +53,11 @@ def _productor(rutas, cola_tareas, n_workers):
         cola_tareas.put(None)
 
 
-def ejecutar_paralelo(rutas, n_workers, dir_salida):
+def ejecutar_paralelo(rutas, n_workers, dir_salida, progreso=None):
     """Procesa las imágenes con `n_workers` procesos.
 
     Devuelve (histograma_global, imagenes_procesadas_segun_contador).
+    `progreso(recibidas, total)` es opcional; lo llama el agregador.
     """
     if n_workers < 1:
         raise ValueError("n_workers debe ser >= 1")
@@ -83,12 +84,16 @@ def ejecutar_paralelo(rutas, n_workers, dir_salida):
     # Agregador: único escritor de hist_total, por eso no necesita lock
     hist_total = np.zeros(BINS, dtype=np.int64)
     terminados = 0
+    recibidas = 0
     while terminados < n_workers:
         item = cola_resultados.get()
         if item is None:
             terminados += 1
         else:
             hist_total += item
+            recibidas += 1
+            if progreso:
+                progreso(recibidas, len(rutas))
 
     hilo.join()
     for p in procesos:
