@@ -18,13 +18,10 @@ from pipeline_imagenes import (
     generar_dataset,
     listar_imagenes,
 )
+from pipeline_imagenes.config import DIR_DATOS, DIR_PAR, DIR_RESULTADOS, DIR_SEQ
 from pipeline_imagenes.benchmark import correr_benchmark, guardar_resultados
 from pipeline_imagenes.race_demo import demo_race
 
-DIR_DATOS = "data/entrada"
-DIR_SEQ = "data/salida_secuencial"
-DIR_PAR = "data/salida_paralelo"
-DIR_RESULTADOS = "resultados"
 
 
 def construir_parser():

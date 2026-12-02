@@ -1,6 +1,7 @@
 # Pipeline paralelo de procesamiento de imágenes
 
 Proyecto final de **Programación Paralela y Concurrente** (CUCEI, Universidad de Guadalajara).
+Profesor: Zeus Gutierrez Cobian · Integrantes: _(completar)_
 
 Sistema que aplica un pipeline de visión (escala de grises → desenfoque gaussiano → filtro de
 mediana → detección de bordes Sobel → histograma) a un conjunto de imágenes, y compara una
@@ -35,9 +36,11 @@ mediana → detección de bordes Sobel → histograma) a un conjunto de imágene
 ```
 .
 ├── main.py                     # CLI: generar | secuencial | paralelo | benchmark | race
+├── gui.py                      # interfaz gráfica (customtkinter)
 ├── pipeline_imagenes/
 │   ├── dataset.py              # generación y lectura del dataset
 │   ├── procesamiento.py        # procesamiento de UNA imagen (unidad de trabajo)
+│   ├── config.py               # rutas compartidas por CLI y GUI
 │   ├── secuencial.py           # versión secuencial (línea base)
 │   ├── paralelo.py             # versión paralela (productor-consumidor)
 │   ├── race_demo.py            # demo de race condition con/sin Lock
@@ -72,6 +75,18 @@ python main.py race                          # 5) demo de race condition
 El benchmark guarda `resultados/resultados.csv` y `resultados/resultados.png`.
 Para usar imágenes propias, copia tus `.png/.jpg` a `data/entrada/` y omite el paso 1.
 
+## Interfaz gráfica
+
+```bash
+python gui.py
+```
+
+Pestañas: **Ejecución** (generar dataset, secuencial, paralelo y benchmark con barra de progreso y
+bitácora), **Resultados** (tarjetas de resumen, tabla y gráficas de tiempo, speedup y eficiencia),
+**Galería** (imagen original, bordes procesados e histograma), **Race condition** (demo con y sin
+Lock) y **Arquitectura** (diagrama del pipeline). El trabajo pesado corre en un hilo aparte para
+que la ventana no se congele. La GUI usa las mismas funciones que la línea de comandos.
+
 ## Pruebas
 
 ```bash
@@ -94,6 +109,6 @@ el equipo donde se midió: CPU, núcleos y RAM.)_
 
 ## Notas
 
-- El speedup está limitado por el número de núcleos físicos de la máquina.
+- El speedup está limitado por el número de núcleos físicos de la máquina (Colab suele dar 2).
 - En Windows/macOS se usa el modo `spawn` automáticamente; el `if __name__ == "__main__"` de
   `main.py` es necesario por eso.
